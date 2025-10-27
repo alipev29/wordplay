@@ -45,12 +45,20 @@ def flatten(nested: list[list]) -> list:
 
 def nested_sum(nested: list[list[int]]) -> int:
     "Adds all integers in a set of nested lists"
-    return 0
+    total = 0
+    for nested in nested:
+        total += sum(nested)
+    return total
 
 
 def cumulative_sum(numbers: list[int]) -> list[int]:
     "Creates the cumulative sum for a sequence of integers"
-    return [0] * len(numbers)
+    total = 0
+    result = []
+    for index in range(len(numbers)):
+        total += numbers[index]
+        result[index] = total
+    return total
 
 
 def middle(seq: list) -> list:
